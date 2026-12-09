@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { fetchPostBySlug, fetchRelatedPosts, getFeaturedImageUrl, formatDate, getPostCategories, getAuthorInfo } from '../services/wordpress'
+import { fetchPostBySlug, fetchRelatedPosts, getFeaturedImageUrl, formatDate, getPostCategories, getAuthorInfo, decodeHtmlEntities } from '../services/wordpress'
 import { enhanceCodeBlocks } from '../utils/codeBlockProcessor'
 import { calculateReadingTime, formatReadingTime } from '../utils/readingTime'
 import { siteConfig } from '../config'
@@ -189,7 +189,7 @@ const PostDetail = () => {
                     to={`/category/${category.slug}`}
                     className="category-tag"
                   >
-                    {category.name}
+                    {decodeHtmlEntities(category.name)}
                   </Link>
                 ))}
               </div>
