@@ -139,6 +139,13 @@ export const formatDate = (dateString) => {
   return new Date(dateString).toLocaleDateString('id-ID', options)
 }
 
+// Helper: Decode HTML entities
+export const decodeHtmlEntities = (text) => {
+  const tmp = document.createElement('DIV')
+  tmp.innerHTML = text
+  return tmp.textContent || tmp.innerText || ''
+}
+
 // Helper: Strip HTML tags
 export const stripHtml = (html) => {
   const tmp = document.createElement('DIV')

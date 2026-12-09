@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { getFeaturedImageUrl, formatDate, createExcerpt, getPostCategories } from '../services/wordpress'
+import { getFeaturedImageUrl, formatDate, createExcerpt, getPostCategories, decodeHtmlEntities } from '../services/wordpress'
 import './PostCard.css'
 
 const PostCard = ({ post, index = 0 }) => {
@@ -44,7 +44,7 @@ const PostCard = ({ post, index = 0 }) => {
                 to={`/category/${category.slug}`}
                 className="post-category-tag"
               >
-                {category.name}
+                {decodeHtmlEntities(category.name)}
               </Link>
             ))}
           </div>
